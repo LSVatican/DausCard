@@ -1,0 +1,369 @@
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.main-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+/* Animasi Border Warna-warni */
+.form-section, .id-card {
+  position: relative;
+  background: #0d0d0d;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.form-section::before, .id-card::before,
+.form-section::after, .id-card::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 15px;
+  background: conic-gradient(from var(--angle), #ff0055, #00ff99, #00e5ff, #ff0055);
+  z-index: -1;
+  animation: spinBorder 4s linear infinite;
+}
+
+.form-section::after, .id-card::after {
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+@keyframes spinBorder {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.form-section {
+  flex: 1 1 400px;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+input[type="text"], input[type="date"], input[type="color"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #fff;
+  outline: none;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+/* Tombol TikTok */
+.btn-tiktok {
+  background-color: #ff004f;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.btn-tiktok:active {
+  transform: scale(0.96);
+  background-color: #e00045;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+.btn-secondary {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.photo-preview-box {
+  position: relative;
+  width: 80px;
+  height: 100px;
+  border: 1px solid #444;
+}
+
+.photo-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff004f;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.signature-container {
+  background: #fff;
+  border-radius: 6px;
+  padding: 5px;
+}
+
+canvas {
+  width: 100%;
+  height: 120px;
+  background: #fff;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.sig-tools {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.color-palette {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.color-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+/* Section Preview */
+.preview-section {
+  flex: 1 1 350px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.id-card {
+  width: 340px;
+  height: 210px;
+  background-color: #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 5px;
+  font-size: 0.8rem;
+}
+
+.card-body {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.card-photo-box {
+  width: 80px;
+  height: 100px;
+  border: 1px solid #fff;
+  background: #000;
+  overflow: hidden;
+}
+
+.card-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.card-details {
+  font-size: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sig-display {
+  text-align: center;
+  width: 90px;
+}
+
+.sig-display img {
+  width: 100%;
+  height: 30px;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+.sig-display p {
+  font-size: 0.6rem;
+  border-top: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Custom Footer Label */
+.creator-label {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-top: auto;
+}
+
+.creator-label a {
+  color: #00e5ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.creator-label a:hover {
+  text-decoration: underline;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 280px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.info-text {
+  font-size: 0.8rem;
+  color: #00ff99;
+}
+
+/* Container Toast Notifikasi */
+#toastContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Kartu Toast Notifikasi */
+.toast {
+  background: #111;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border-left: 4px solid #ff004f;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  animation: slideIn 0.3s ease forwards, fadeOut 0.3s ease 2.7s forwards;
+}
+
+.toast.success {
+  border-left-color: #00ff99;
+}
+
+.toast.warning {
+  border-left-color: #ffaa00;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

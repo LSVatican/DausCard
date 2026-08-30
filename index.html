@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daus Card</title>
+  <link id="favicon" rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <div class="main-container">
+    <div class="form-section">
+      <h2>Daus Card</h2>
+      
+      <label>Nomor ID Card</label>
+      <div class="input-group">
+        <input type="text" id="inputId" placeholder="Masukkan ID">
+        <button type="button" id="btnRandomId" class="btn-tiktok">Acak</button>
+      </div>
+
+      <label>Nama Lengkap</label>
+      <input type="text" id="inputNama" placeholder="Nama Lengkap">
+
+      <label>Foto Profil</label>
+      <input type="file" id="inputFoto" accept="image/*">
+      <div id="photoPreviewContainer" class="photo-preview-box hidden">
+        <img id="photoPreview" src="" alt="Preview">
+        <button type="button" id="btnClosePhoto" class="btn-close">&times;</button>
+      </div>
+
+      <label>Tempat Lahir</label>
+      <input type="text" id="inputTempatLahir" placeholder="Tempat Lahir">
+
+      <label>Tanggal Lahir</label>
+      <input type="date" id="inputTglLahir">
+
+      <label>Alamat</label>
+      <input type="text" id="inputAlamat" placeholder="Alamat Lengkap">
+
+      <label>Status</label>
+      <input type="text" id="inputStatus" placeholder="Status">
+
+      <label>Masa Berlaku</label>
+      <button type="button" id="btnBerlaku" class="btn-tiktok">Atur Masa Berlaku</button>
+      <span id="labelBerlakuDisplay" class="info-text">Seumur Hidup</span>
+
+      <label>Tanda Tangan</label>
+      <div class="signature-container">
+        <canvas id="sigCanvas" width="300" height="120"></canvas>
+        <div class="sig-tools">
+          <button type="button" id="btnUndo" class="btn-tiktok">Undo</button>
+          <button type="button" id="btnRedo" class="btn-tiktok">Redo</button>
+          <button type="button" id="btnClearSig" class="btn-tiktok">Hapus</button>
+        </div>
+      </div>
+      
+      <label>Nama Penanda Tangan</label>
+      <input type="text" id="inputPenandatangan" placeholder="Nama Penanda Tangan">
+
+      <label>Warna Latar Card</label>
+      <div class="color-palette">
+        <button class="color-btn" style="background:#1e293b" data-color="#1e293b"></button>
+        <button class="color-btn" style="background:#0f172a" data-color="#0f172a"></button>
+        <button class="color-btn" style="background:#311b92" data-color="#311b92"></button>
+        <button class="color-btn" style="background:#881337" data-color="#881337"></button>
+        <button class="color-btn" style="background:#064e3b" data-color="#064e3b"></button>
+        <button class="color-btn" style="background:#78350f" data-color="#78350f"></button>
+        <button class="color-btn" style="background:#581c87" data-color="#581c87"></button>
+        <button class="color-btn" style="background:#134e4a" data-color="#134e4a"></button>
+        <button class="color-btn" style="background:#262626" data-color="#262626"></button>
+        <button class="color-btn" style="background:#000000" data-color="#000000"></button>
+      </div>
+      <input type="color" id="inputCustomColor" value="#1e293b">
+
+      <button type="button" id="btnOpenDownload" class="btn-tiktok btn-large">Download ID Card</button>
+    </div>
+
+    <div class="preview-section">
+      <div id="cardPreview" class="id-card">
+        <div class="card-header">
+          <h3>KARTU IDENTITAS</h3>
+          <span id="cardId">ID: -</span>
+        </div>
+        <div class="card-body">
+          <div class="card-photo-box">
+            <img id="cardImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>" alt="Foto" oncontextmenu="return false;" dragstart="return false;">
+          </div>
+          <div class="card-details">
+            <p><strong>Nama:</strong> <span id="cardNama">-</span></p>
+            <p><strong>TTL:</strong> <span id="cardTtl">-</span></p>
+            <p><strong>Alamat:</strong> <span id="cardAlamat">-</span></p>
+            <p><strong>Status:</strong> <span id="cardStatus">-</span></p>
+            <p><strong>Berlaku:</strong> <span id="cardBerlaku">Seumur Hidup</span></p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="sig-display">
+            <img id="cardSigImg" src="" alt="">
+            <p id="cardPenandatangan">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="creator-label">
+    Created by Daus Dopo | <a href="https://github.com" id="sourceLink" target="_blank" rel="noopener noreferrer">buka sumber website</a>
+  </footer>
+
+  <div id="modalBerlaku" class="modal hidden">
+    <div class="modal-content">
+      <h3>Pilih Masa Berlaku</h3>
+      <button type="button" id="btnSeumurHidup" class="btn-tiktok">Seumur Hidup</button>
+      <div class="custom-date-group">
+        <input type="date" id="inputCustomBerlaku">
+        <button type="button" id="btnSetCustomBerlaku" class="btn-tiktok">Gunakan Tanggal</button>
+      </div>
+      <button type="button" id="btnCloseModalBerlaku" class="btn-secondary">Batal</button>
+    </div>
+  </div>
+
+  <div id="modalDownload" class="modal hidden">
+    <div class="modal-content">
+      <h3>Download Gambar</h3>
+      <label>Nama File Output:</label>
+      <input type="text" id="inputFilename" placeholder="id-card-daus">
+      <div class="modal-actions">
+        <button type="button" id="btnProcessDownload" class="btn-tiktok">Download</button>
+        <button type="button" id="btnCloseModalDownload" class="btn-secondary">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
